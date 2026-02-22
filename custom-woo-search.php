@@ -19,7 +19,7 @@ define('BWS_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('BWS_PLUGIN_URL', plugin_dir_url(__FILE__));
 
 /**
- * Carica il widget Elementor
+ * Load Elementor widget
  */
 add_action('elementor/widgets/register', function ($widgets_manager) {
     require_once BWS_PLUGIN_DIR . 'includes/widget-smart-search.php';
@@ -27,7 +27,7 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
 });
 
 /**
- * Registra CSS e JS frontend
+ * Register frontend CSS and JS
  */
 add_action('wp_enqueue_scripts', function () {
     wp_enqueue_style(
@@ -50,7 +50,7 @@ add_action('wp_enqueue_scripts', function () {
 });
 
 /**
- * Endpoint AJAX – ricerca prodotti, categorie, tag
+ * AJAX Endpoint – search products, categories, tags
  */
 add_action('wp_ajax_bws_live_search', 'bws_live_search_handler');
 add_action('wp_ajax_nopriv_bws_live_search', 'bws_live_search_handler');
@@ -74,7 +74,7 @@ function bws_live_search_handler()
     $results = [];
     $remaining = $max_results;
 
-    // ── Prodotti ──────────────────────────────────────────────────
+    // ── Products ──────────────────────────────────────────────────
     if ($search_products && $remaining > 0) {
         $query = new WP_Query([
             'post_type' => 'product',
@@ -98,7 +98,7 @@ function bws_live_search_handler()
         }
     }
 
-    // ── Categorie ─────────────────────────────────────────────────
+    // ── Categories ─────────────────────────────────────────────────
     if ($search_categories && $remaining > 0) {
         $cats = get_terms([
             'taxonomy' => 'product_cat',
@@ -120,7 +120,7 @@ function bws_live_search_handler()
         }
     }
 
-    // ── Tag ───────────────────────────────────────────────────────
+    // ── Tags ───────────────────────────────────────────────────────
     if ($search_tags && $remaining > 0) {
         $tags = get_terms([
             'taxonomy' => 'product_tag',

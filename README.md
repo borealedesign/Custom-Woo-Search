@@ -1,61 +1,61 @@
 # Custom Woo Search
 
-**Versione:** 1.0.0  
-**Autore:** Boreale Design
-**Dipendenze:** WordPress 5.8+, Elementor, WooCommerce
+**Version:** 1.0.0  
+**Author:** Boreale Design
+**Dependencies:** WordPress 5.8+, Elementor, WooCommerce
 
 ---
 
-## Installazione
+## Installation
 
-1. Carica la cartella `custom-woo-search` in `/wp-content/plugins/`
-2. Attiva il plugin da *Plugin → Plugin installati*
-3. Il widget **"Smart Search WooCommerce"** sarà disponibile nell'editor Elementor nella categoria **WooCommerce Elements** (o Generale)
+1. Upload the `custom-woo-search` folder to `/wp-content/plugins/`
+2. Activate the plugin from *Plugins → Installed Plugins*
+3. The **"Smart Search WooCommerce"** widget will be available in the Elementor editor under the **WooCommerce Elements** (or General) category.
 
 ---
 
-## Funzionalità
+## Features
 
-### Widget Elementor
-Il widget aggiunge una barra di ricerca con anteprima dropdown completamente personalizzabile da pannello Elementor.
+### Elementor Widget
+The widget adds a search bar with a fully customizable dropdown preview from the Elementor panel.
 
-### Impostazioni Contenuto
-| Opzione | Descrizione |
+### Content Settings
+| Option | Description |
 |---------|-------------|
-| Testo Placeholder | Testo visualizzato nell'input vuoto |
-| Caratteri minimi | Numero di caratteri prima che parta la ricerca (default: 3) |
-| Max risultati dropdown | Quanti risultati mostrare (max 10) |
-| Mostra thumbnail | Mostra l'immagine del prodotto nel dropdown |
-| Mostra prezzo | Mostra il prezzo formattato (WooCommerce) |
-| Apri link in nuova scheda | Target blank sui link del dropdown |
+| Placeholder Text | Text displayed in the empty input field |
+| Min Characters | Minimum number of characters before search starts (default: 3) |
+| Max Dropdown Results | How many results to show (max 10) |
+| Show Thumbnail | Display the product image in the dropdown |
+| Show Price | Display the formatted price (WooCommerce) |
+| Open Link in New Tab | Target blank on dropdown links |
 
-### Filtri di Ricerca
-| Filtro | Risultato |
+### Search Filters
+| Filter | Result |
 |--------|-----------|
-| Nome Prodotto | Cerca nei titoli dei prodotti pubblicati |
-| Categoria | Cerca nelle categorie prodotto (product_cat) |
-| Tag | Cerca nei tag prodotto (product_tag) |
-| Tutti e 3 | Mostra risultati misti, priorità: Prodotti → Categorie → Tag |
-| Badge tipo | Mostra il badge colorato "Prodotto / Categoria / Tag" |
+| Product Name | Search in published product titles |
+| Category | Search in product categories (product_cat) |
+| Tag | Search in product tags (product_tag) |
+| All 3 | Show mixed results, priority: Products → Categories → Tags |
+| Type Badge | Display the colored badge "Product / Category / Tag" |
 
-### Stile
-Tutto è personalizzabile direttamente da Elementor:
-- **Barra:** larghezza, altezza, padding, colori sfondo/testo/placeholder, tipografia, bordo, border radius, box shadow
-- **Bottone:** colore icona, sfondo, hover, border radius; possibilità di nasconderlo
-- **Dropdown:** sfondo, bordo, border radius, box shadow, colore testo, tipografia, hover, divisore, colore prezzo, colori badge
+### Style
+Everything is customizable directly from Elementor:
+- **Bar:** width, height, padding, background/text/placeholder colors, typography, border, border radius, box shadow.
+- **Button:** icon color, background, hover, border radius; optionally hide it.
+- **Dropdown:** background, border, border radius, box shadow, text color, typography, hover, divider, price color, badge colors.
 
-### Navigazione da tastiera
-- `↑` / `↓` — naviga i risultati
-- `Enter` — apre il risultato selezionato (o esegue la ricerca)
-- `Escape` — chiude il dropdown
+### Keyboard Navigation
+- `↑` / `↓` — navigate through results
+- `Enter` — open the selected result (or execute the search)
+- `Escape` — close the dropdown
 
-### Ricerca full-text (Enter / Bottone)
-Reindirizza a `/?s=TERMINE&post_type=product` per la pagina dei risultati WooCommerce standard.
+### Full-text Search (Enter / Button)
+Redirects to `/?s=TERM&post_type=product` for the standard WooCommerce results page.
 
 ---
 
-## Note tecniche
-- La ricerca è asincrona via `wp_ajax` con nonce di sicurezza
-- Debounce di 280ms sull'input per ridurre le chiamate al server
-- Compatible con Elementor editor (anteprima del widget funzionante)
-- CSS completamente scopabile/sovrascrivibile con selettori `{{WRAPPER}}`
+## Technical Notes
+- Search is asynchronous via `wp_ajax` with security nonces.
+- 280ms debounce on input to reduce server calls.
+- Compatible with Elementor editor (working widget preview).
+- CSS is fully scoped/overridable with `{{WRAPPER}}` selectors.
